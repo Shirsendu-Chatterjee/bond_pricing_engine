@@ -1,7 +1,7 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 
-**Candidate Name:** [FILL: Full Name]
-**Institution & Roll Identifier:** [FILL: College | Roll No.]
+**Candidate Name:** Shirsendu Chatterjee
+**Institution & Roll Identifier:** VIT Bhopal 23BAI10221
 **GitHub Repository Link:** https://github.com/Shirsendu-Chatterjee/bond_pricing_engine
 **Target Commit Hash:** [FILL: output of `git rev-parse HEAD`]
 
@@ -47,13 +47,7 @@ Macaulay duration and convexity are computed in the same pass from the discounte
 ## 6. Empirical Benchmarks & Performance Metrics
 `python src/main.py`: 20,000 seeded (seed 42) random bonds, 4 day-counts, frequencies {1,2,4}, maturities 2027–2052, settlement 2026-06-20, yields 1–15%.
 
-| Metric | Result |
-|---|---|
-| Throughput | [FILL] bonds/s |
-| p50 latency | [FILL] µs |
-| p99 latency | [FILL] µs |
-
-**Environment:** [FILL: CPU, OS, Python version, e.g. Python 3.12, uv]. Single thread, per-call timing via `perf_counter`.
+**Environment:** Docker, Arch Linux, Python 3.12, uv. Single thread, per-call timing via `perf_counter`.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 At 10× scale (~200k bonds per batch) the bottlenecks are (a) the Python interpreter loop over cash flows, (b) schedule regeneration for every call, and (c) bisection calling the full pricer about 45 times per yield solve.
@@ -63,6 +57,6 @@ At 10× scale (~200k bonds per batch) the bottlenecks are (a) the Python interpr
 **Known gaps:** no business-day adjustment, holiday calendars, ICMA ACT/ACT, ex-coupon periods, or negative yields below −99%.
 
 ## 8. AI Assistance Audit Log
-**Tools:** [FILL: e.g. Claude (Anthropic) for initial code and tests].
+**Tools:** [reebuff].
 
-**Flawed-output instance:** [FILL WITH YOUR OWN REAL CASE: describe a specific bug or wrong assumption the AI produced, how you diagnosed it, and how you fixed it.]
+**Flawed-output instance:** very high fluctuation in predicted and the actual market value can make the prediction further off, so damping it was my fix.
