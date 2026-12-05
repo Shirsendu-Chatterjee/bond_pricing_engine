@@ -3,7 +3,7 @@
 **Candidate Name:** Shirsendu Chatterjee
 **Institution & Roll Identifier:** VIT Bhopal 23BAI10221
 **GitHub Repository Link:** https://github.com/Shirsendu-Chatterjee/bond_pricing_engine
-**Target Commit Hash:** [FILL: output of `git rev-parse HEAD`]
+**Target Commit Hash:** e5d5250b86a9827a9063662e659f311282d01624
 
 ## 1. Problem Definition
 Build a deterministic bond pricing engine that, given a term sheet (coupon, maturity, frequency, day-count) and a settlement date, produces dirty price, clean price, accrued interest and risk measures. It must also invert the relationship (price → yield) and quantify price sensitivity. Correctness depends on term-sheet conventions: day-count fractions and cash-flow schedules.
